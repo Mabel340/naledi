@@ -1,0 +1,459 @@
+!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Naledi Ya Meso Mining &amp; Suppliers</title>
+<meta content="Naledi Ya Meso Mining &amp; Suppliers (Pty) Ltd — Steel, Plumbing, General Supplies, Maintenance, Civil Locomotives, Pumps and Mechanical Services." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&amp;family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root{
+      --brand:#0bbfff;
+      --brand-dark:#0899c7;
+      --ink:#232323;
+      --ink-2:#444;
+      --bg:#ffffff;
+      --bg-alt:#f6fbff;
+      --accent:#0a2540;
+      --radius:18px;
+      --shadow:0 8px 24px rgba(10,37,64,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Open Sans",system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+    h1,h2,h3{font-family:"Poppins",system-ui,Roboto,Helvetica,Arial,sans-serif;margin:0 0 .5rem;color:var(--accent)}
+    h1{font-size:clamp(2rem,4vw,3.25rem);font-weight:700}
+    h2{font-size:clamp(1.5rem,3vw,2.25rem);font-weight:700}
+    h3{font-size:clamp(1.1rem,2.2vw,1.35rem);font-weight:600;color:var(--ink-2)}
+    p{margin:.5rem 0 1rem}
+    a{color:var(--brand);text-decoration:none}
+    a:hover{color:var(--brand-dark)}
+    .container{width:min(1100px,92%);margin-inline:auto}
+    .nav {
+  background:#fff;
+  box-shadow:0 2px 6px rgba(0,0,0,.05);
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+.nav-inner {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:.75rem 0;
+}
+.logo {
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+  font-weight:700;
+  font-size:1.1rem;
+  color:var(--accent);
+}
+.logo-badge {
+  background:var(--brand);
+  color:#fff;
+  border-radius:50%;
+  width:34px;
+  height:34px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+}
+.logo img {
+  height:80px;
+  display:block;
+}
+
+    .menu{display:flex;gap:1rem;flex-wrap:wrap}
+    .menu a{padding:.5rem .75rem;border-radius:999px;font-weight:600;color:var(--accent)}
+    .menu a:hover{background:var(--bg-alt)}
+    .btn{display:inline-block;padding:.8rem 1.2rem;border-radius:999px;border:2px solid var(--brand);background:var(--brand);color:#fff;font-weight:700;box-shadow:var(--shadow);transition:transform .2s ease, background .2s ease, color .2s ease}
+    .btn:hover{background:transparent;color:var(--accent);transform:translateY(-1px)}
+
+    /* HERO */
+    header.hero{position:relative;isolation:isolate;overflow:hidden;background:
+      radial-gradient(1200px 400px at 80% -20%, #e8f9ff 20%, transparent),
+      linear-gradient(180deg,#ffffff 0%,#f5fbff 100%)}
+    .hero .container{padding:clamp(2rem,4vw,3rem) 0 clamp(3rem,8vw,5rem)}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+    .hero-card{background:#fff;border-radius:var(--radius);padding:1.25rem;box-shadow:var(--shadow);border:1px solid #e6f4ff}
+    .badge{display:inline-block;padding:.35rem .75rem;border:1px solid #cfefff;border-radius:999px;background:#f2fbff;font-weight:700;color:#0a2540;letter-spacing:.04em;margin-bottom:.75rem}
+    .stack{display:flex;flex-wrap:wrap;gap:.5rem}
+    .chip{padding:.4rem .7rem;border-radius:999px;background:#eef8ff;border:1px solid #d7efff;font-weight:600}
+
+    /* HERO image + subtle float */
+    .hero-media{position:relative}
+    .hero-img-wrap{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;border:1px solid #e6f4ff;box-shadow:var(--shadow);animation:floaty 6s ease-in-out infinite}
+    .hero-img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transform:translateY(8px) scale(.98);filter:saturate(1.05)}
+    .hero-img.revealed{opacity:1;transform:translateY(0) scale(1);transition:opacity .8s ease, transform .8s ease}
+    @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+    section{padding:clamp(2rem,5vw,3.5rem) 0}
+    section.alt{background:var(--bg-alt)}
+    .grid{display:grid;gap:1.25rem}
+    .grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .card{background:#fff;border:1px solid #e6f4ff;border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow)}
+    .values{display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+    .value{background:#fff;border:1px solid #e6f4ff;border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow)}
+
+    /* Services grid with icons */
+    .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+    .service{background:#fff;border:1px solid #e6f4ff;border-radius:14px;padding:1rem .9rem;box-shadow:var(--shadow);display:flex;gap:.8rem;align-items:flex-start;transition:transform .2s ease, box-shadow .2s ease}
+    .service:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(10,37,64,.10)}
+    .icon{flex:0 0 36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#e8f7ff,#ffffff);border:1px solid #d9f0ff;display:grid;place-items:center}
+    .icon svg{width:20px;height:20px}
+    .service h3{margin:.1rem 0 .25rem}
+
+    .why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+    .why .point{background:#fff;border:1px solid #e6f4ff;border-radius:14px;padding:1rem;box-shadow:var(--shadow)}
+
+    .contact{display:grid;grid-template-columns:1.2fr .8fr;gap:1.5rem}
+    .contact .info{background:#fff;border:1px solid #e6f4ff;border-radius:var(--radius);box-shadow:var(--shadow);padding:1rem}
+
+    .footer{padding:2rem 0;border-top:1px solid #eaeaea;background:#fff;text-align:center;color:#6b7280}
+
+    /* Reveal on scroll */
+    .reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease, transform .6s ease}
+    .reveal.in{opacity:1;transform:translateY(0)}
+
+    ul.clean{list-style:none;margin:0;padding:0}
+    ul.clean li{padding-left:1.25rem;position:relative;margin:.35rem 0}
+    ul.clean li::before{content:"•";position:absolute;left:.2rem;top:-.05rem;font-size:1.4rem;color:var(--brand)}
+
+    @media (max-width: 920px){
+      .hero-grid,.grid.cols-2,.why,.contact{grid-template-columns:1fr}
+    }
+  </style>
+<style>
+/* Dancing background behind the hero */
+:root{
+  --dance-bg: url('sindi.jpg'); /* change this to your image */
+  --dance-opacity: .20;                   /* 0.15–0.35 works well */
+}
+
+header.hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+
+/* moving backdrop */
+header.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background-image: var(--dance-bg);
+  background-size: cover;
+  background-position: 45% 45%;
+  background-repeat: no-repeat;
+  opacity: var(--dance-opacity);
+  transform: scale(1.08);
+  filter: saturate(1.05) contrast(1.02);
+  animation:
+    pan 24s ease-in-out infinite alternate,
+    zoom 28s ease-in-out infinite alternate;
+}
+
+/* gentle pan */
+@keyframes pan{
+  0%   { background-position: 40% 45%; }
+  50%  { background-position: 60% 50%; }
+  100% { background-position: 45% 40%; }
+}
+
+/* subtle Ken Burns zoom */
+@keyframes zoom{
+  0%   { transform: scale(1.05) translateY(0); }
+  50%  { transform: scale(1.10) translateY(-6px); }
+  100% { transform: scale(1.07) translateY(0); }
+}
+</style>
+<style>
+/* Gallery */
+.gallery-grid{
+  display:grid;
+  gap:1rem;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+}
+.gallery-grid .shot{
+  margin:0;
+  background:#fff;
+  border:1px solid #e6f4ff;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 8px 20px rgba(10,37,64,.06);
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.gallery-grid .shot:hover{
+  transform:translateY(-3px);
+  box-shadow:0 12px 30px rgba(10,37,64,.10);
+}
+.gallery-grid img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  display:block;
+}
+.gallery-grid figcaption{
+  padding:.6rem .8rem;
+  font-size:.95rem;
+  color:#444;
+}
+
+/* Minimal lightbox */
+.lightbox-backdrop{
+  position:fixed; inset:0; background:rgba(0,0,0,.7);
+  display:none; align-items:center; justify-content:center;
+  z-index:2000;
+}
+.lightbox-backdrop.open{ display:flex; }
+.lightbox-img{
+  max-width:90vw; max-height:90vh; border-radius:12px;
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+.lightbox-close{
+  position:absolute; top:18px; right:24px; font-size:28px;
+  color:#fff; cursor:pointer; line-height:1;
+}
+</style></head>
+<body>
+<nav class="nav">
+<div class="container nav-inner">
+<div class="logo" id="logoWrap">
+<img alt="Naledi Ya Meso logo" id="logoImg" src="Naledi.png"/>
+</div>
+<div class="menu">
+<a href="#about">About</a>
+<a href="#vision">Vision</a>
+<a href="#values">Values</a>
+<a href="#services">Services</a>
+<a href="#why">Why Us</a>
+<a href="#gallery">Gallery</a><a class="btn" href="#contact">Contact</a>
+</div>
+</div>
+</nav>
+<header class="hero">
+<div class="container">
+<div class="hero-grid">
+<div class="reveal in">
+<span class="badge">Mining &amp; Suppliers • Since 2017</span>
+<h1>Quality Services for Mining &amp; Industry</h1>
+<p class="lead">We deliver high‑quality, client‑centric services across construction, total facility management, civils, underground maintenance and more.</p>
+<div aria-label="Capabilities" class="stack">
+<span class="chip">Steel</span>
+<span class="chip">Plumbing</span>
+<span class="chip">General Supplies</span>
+<span class="chip">Maintenance</span>
+<span class="chip">Civil Locomotives</span>
+</div>
+<p style="margin-top:1rem">
+<a class="btn" href="#services">Explore Services</a>
+</p>
+</div>
+</div>
+</div>
+
+</header>
+<section id="about"><div class="container grid cols-2"><div class="reveal"><h2>Executive Summary</h2><div class="card"><p>Naledi Ya Meso Mining &amp; Suppliers (Pty) Ltd tackles pressing service-delivery and unemployment challenges through excellent, reliable execution and long-term client partnerships. Our multidisciplinary team delivers construction, projects, garden services, total facility management, civils, underground maintenance and events management with a focus on lasting impact.</p></div></div><div class="reveal" style="text-align:center;"><h2>Our Director</h2><img alt="Director Photo" src="yameso.jpg" style="max-width:260px;border-radius:18px;box-shadow:0 6px 20px rgba(0,0,0,0.15);"/><p style="margin-top:1rem;font-weight:600;color:#0a2540;">Precious Chabane</p></div></div><div class="container" style="margin-top:2rem;"><div class="reveal"><h2 id="vision">Vision &amp; Mission</h2><div class="card"><h3>Vision</h3><p>To be a leading, innovative provider of integrated services in construction and facility management, recognized for excellence, reliability and social responsibility.</p><h3>Mission</h3><p>Deliver exceptional services that uplift communities, create sustainable solutions and empower historically disadvantaged individuals through employment and skills development.</p></div></div></div></section>
+<section class="alt" id="values">
+<div class="container">
+<h2>Our Values</h2>
+<div class="values">
+<div class="value reveal"><h3>Integrity</h3><p>Honesty, transparency and trust in every engagement with clients, employees and partners.</p></div>
+<div class="value reveal"><h3>Excellence</h3><p>Relentless commitment to quality, safety and customer satisfaction across all projects and supplies.</p></div>
+<div class="value reveal"><h3>Empowerment</h3><p>Creating opportunities for historically disadvantaged individuals through training and employment.</p></div>
+</div>
+</div>
+</section>
+<section id="services">
+<div class="container">
+<h2>Services &amp; Supply Range</h2>
+<div aria-label="Service list" class="services">
+<div class="service reveal"> <div aria-hidden="true" class="icon"> <!-- filter icon -->
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M3 4h18"></path><path d="M6 12h12"></path><path d="M10 20h4"></path></svg>
+</div><div><h3>Filters</h3><p>Industrial filters across mining and plant applications.</p></div></div>
+<div class="service reveal"> <div class="icon"> <!-- chemistry icon -->
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M9 3v6l-5 9a4 4 0 0 0 3.5 6h9a4 4 0 0 0 3.5-6l-5-9V3"></path><path d="M7 12h10"></path></svg>
+</div><div><h3>Degreaser Powder</h3><p>Yellow degreaser powder for heavy-duty cleaning.</p></div></div>
+<div class="service reveal"> <div class="icon"> <!-- oil drop -->
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 2C12 2 5 9 5 13a7 7 0 0 0 14 0c0-4-7-11-7-11z"></path></svg>
+</div><div><h3>Shank Lubrication Oil</h3><p>Specialized oils for equipment longevity.</p></div></div>
+<div class="service reveal"> <div class="icon"> <!-- kit -->
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="18" x="3" y="7"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><path d="M12 10v6"></path><path d="M9 13h6"></path></svg>
+</div><div><h3>Oil Spill Kits</h3><p>Containment and clean-up solutions.</p></div></div>
+<div class="service reveal"> <div class="icon"> <!-- bolt-nut -->
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 2 4 6v8l8 4 8-4V6z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+</div><div><h3>Bolts &amp; Nuts</h3><p>Comprehensive fastener supply.</p></div></div>
+<div class="service reveal"> <div class="icon"> <!-- drill/boring -->
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M4 10h10l2 4H6z"></path><path d="M2 10h2v4H2z"></path><path d="M20 14h2"></path></svg>
+</div><div><h3>Line Boring</h3><p>On-site precision line boring services.</p></div></div>
+<div class="service reveal"> <div class="icon"> <!-- welding torch -->
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M3 12h6l4 4"></path><path d="M13 16 21 8"></path><path d="M20 7v3h3"></path></svg>
+</div><div><h3>Welding</h3><p>Structural and equipment welding.</p></div></div>
+<div class="service reveal"> <div class="icon"> <!-- hard-hat/PPE -->
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M4 14a8 8 0 0 1 16 0v4H4z"></path><path d="M12 6v4"></path></svg>
+</div><div><h3>PPE</h3><p>Personal protective equipment supply.</p></div></div>
+<div class="service reveal"> <div class="icon"> <!-- sign -->
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="3"></rect><path d="M7 21h10"></path><path d="M12 17v4"></path></svg>
+</div><div><h3>Safety Signs</h3><p>Workplace and site safety signage.</p></div></div>
+<div class="service reveal"> <div class="icon"> <!-- coolant -->
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M6 2h12v6H6z"></path><path d="M9 8v12"></path><path d="M15 8v12"></path></svg>
+</div><div><h3>Coolants</h3><p>Coolant solutions for various machinery.</p></div></div>
+<div class="service reveal"> <div class="icon"> <!-- compressor -->
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="8" rx="2" width="13" x="3" y="8"></rect><path d="M16 12h5"></path><circle cx="6" cy="18" r="2"></circle><circle cx="16" cy="18" r="2"></circle></svg>
+</div><div><h3>Compressor Oil</h3><p>High-performance compressor lubricants.</p></div></div>
+<div class="service reveal"> <div class="icon"> <!-- rock drill -->
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M8 3h8l3 3-3 3H8L5 6z"></path><path d="M12 9v12"></path></svg>
+</div><div><h3>Rock Drill Oil</h3><p>Formulated for mining rock drills.</p></div></div>
+<div class="service reveal"> <div class="icon"> <!-- sponge -->
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="10" rx="5" width="18" x="3" y="7"></rect><path d="M7 12h.01M12 12h.01M17 12h.01"></path></svg>
+</div><div><h3>Gunge Sponge Powder</h3><p>Cleaning consumables for plant and workshops.</p></div></div>
+<div class="service reveal"> <div class="icon"> <!-- winch -->
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="7" cy="12" r="4"></circle><circle cx="17" cy="12" r="4"></circle><path d="M11 12h2"></path></svg>
+</div><div><h3>Winches, Buckets &amp; Locos</h3><p>Repairs and refurbishments.</p></div></div>
+<div class="service reveal"> <div class="icon"> <!-- container -->
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="12" rx="2" width="18" x="3" y="6"></rect><path d="M8 6v12M12 6v12M16 6v12"></path></svg>
+</div><div><h3>Explosives Containers</h3><p>Supply of compliant storage containers.</p></div></div>
+<div class="service reveal"> <div class="icon"> <!-- pump -->
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="7" cy="12" r="3"></circle><path d="M10 12h7l3 3"></path></svg>
+</div><div><h3>Pumps &amp; Mechanical Seals</h3><p>Full pump range and seals to OEM spec.</p></div></div>
+<div class="service reveal"> <div class="icon"> <!-- power tool -->
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M3 10h10l4 4H7z"></path><path d="M13 10V6h3a3 3 0 0 1 3 3v1"></path></svg>
+</div><div><h3>Power Tools</h3><p>Industrial power tools and accessories.</p></div></div>
+<div class="service reveal"> <div class="icon"> <!-- repair wrench -->
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M14 7a4 4 0 1 0-7 3l-5 5 3 3 5-5a4 4 0 0 0 4-6z"></path></svg>
+</div><div><h3>Pump Repairs</h3><p>Repair and refurbish all makes to OEM spec.</p></div></div>
+</div>
+</div>
+</section>
+<section class="alt" id="gallery"><div class="container"><h2>Project Gallery</h2><div class="gallery-grid"><figure class="shot reveal"><a data-lightbox="gallery" href="gallery1.jpg"><img alt="Gallery image 1" src="Naledii.jpg"/></a><figcaption>Project 1</figcaption></figure><figure class="shot reveal"><a data-lightbox="gallery" href="gallery2.jpg"><img alt="Gallery image 2" src="IMG-20250917-WA0017.jpg"/></a><figcaption>Project 2</figcaption></figure><figure class="shot reveal"><a data-lightbox="gallery" href="gallery3.jpg"><img alt="Gallery image 3" src="IMG-20250917-WA0002.jpg"/></a><figcaption>Project 3</figcaption></figure><figure class="shot reveal"><a data-lightbox="gallery" href="gallery4.jpg"><img alt="Gallery image 4" src="IMG-20250917-WA0003.jpg"/></a><figcaption>Project 4</figcaption></figure><figure class="shot reveal"><a data-lightbox="gallery" href="gallery5.jpg"><img alt="Gallery image 5" src="IMG-20250917-WA0004.jpg"/></a><figcaption>Project 5</figcaption></figure><figure class="shot reveal"><a data-lightbox="gallery" href="gallery6.jpg"><img alt="Gallery image 6" src="IMG-20250917-WA0005.jpg"/></a><figcaption>Project 6</figcaption></figure><figure class="shot reveal"><a data-lightbox="gallery" href="gallery7.jpg"><img alt="Gallery image 7" src="IMG-20250917-WA0006.jpg"/></a><figcaption>Project 7</figcaption></figure><figure class="shot reveal"><a data-lightbox="gallery" href="gallery8.jpg"><img alt="Gallery image 8" src="IMG-20250917-WA0007.jpg"/></a><figcaption>Project 8</figcaption></figure></div></div></section>
+<section class="alt" id="why">
+<div class="container">
+<h2>Why Choose Us</h2>
+<div class="why">
+<div class="point reveal"><h3>Quality Service</h3><p>We are committed to superior service, exceeding client expectations and achieving exceptional results.</p></div>
+<div class="point reveal"><h3>Experience &amp; Expertise</h3><p>Our multidisciplinary team brings deep, hands-on experience for efficient, reliable delivery.</p></div>
+<div class="point reveal"><h3>Client-Centric</h3><p>Strong partnerships through clear communication, flexibility and responsiveness.</p></div>
+<div class="point reveal"><h3>Empowerment &amp; Transformation</h3><p>Fully black-owned, dedicated to empowering historically disadvantaged individuals and communities.</p></div>
+</div>
+</div>
+</section>
+<section id="contact">
+<div class="container contact">
+<div class="info reveal">
+<h2>Contact Us</h2>
+<p><strong>Address</strong><br/>House no 1027, Regorogile EXT 4, Musi Street, Limpopo, 0380</p>
+<p><strong>Phone</strong><br/><a href="tel:+27662017877">066 201 7877</a>  |  <a href="tel:+27834553263">083 455 3263</a></p>
+<p><strong>Email</strong><br/><a href="mailto:preciouschabane15@gmail.com">preciouschabane15@gmail.com</a></p>
+</div>
+<div class="card reveal">
+<h3>Send a Message</h3>
+<form onsubmit="event.preventDefault(); alert('Thanks! We will get back to you.');">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">
+<input placeholder="Full name" required="" style="padding:.8rem;border:1px solid #d7efff;border-radius:12px" type="text"/>
+<input placeholder="Email" required="" style="padding:.8rem;border:1px solid #d7efff;border-radius:12px" type="email"/>
+</div>
+<div style="margin-top:.75rem">
+<textarea placeholder="How can we help?" required="" rows="5" style="width:100%;padding:.8rem;border:1px solid #d7efff;border-radius:12px"></textarea>
+</div>
+<button class="btn" style="margin-top:.75rem">Submit</button>
+</form>
+</div>
+</div>
+</section>
+<footer class="footer">
+<div class="container">© <span id="y"></span> Naledi Ya Meso Mining &amp; Suppliers (Pty) Ltd • All rights reserved.</div>
+</footer>
+<script>
+    // Current year
+    document.getElementById("y").textContent = new Date().getFullYear();
+
+    // Optional: set your logo and hero image by just changing these two lines
+    const LOGO_URL = ""; // e.g. "logo.png"
+    const HERO_URL = ""; // e.g. "hero.jpg"
+
+    const logoImg = document.getElementById('logoImg');
+    const logoWrap = document.getElementById('logoWrap');
+    const heroImg = document.getElementById('heroImg');
+
+    if (LOGO_URL) { logoImg.src = LOGO_URL; logoWrap.classList.add('has-img'); }
+    if (HERO_URL) { heroImg.src = HERO_URL; }
+
+    // Reveal-on-scroll animations
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    },{ threshold:.12 });
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    // Hero image: fade in after load for nice transition
+    heroImg.addEventListener('load',()=>{ heroImg.classList.add('revealed'); });
+    if (heroImg.complete) { heroImg.classList.add('revealed'); }
+  </script>
+<script>
+  // Optional: Control dancing background via JS instead of editing CSS
+  const BACKDROP_URL = ""; // e.g. "backdrop.jpg"
+  if (BACKDROP_URL) {
+    document.documentElement.style.setProperty('--dance-bg', `url('${BACKDROP_URL}')`);
+  }
+</script>
+<!-- WhatsApp Floating Button -->
+<a aria-label="Chat on WhatsApp" class="whatsapp-float" href="https://wa.me/270834553263?text=Hello%2C%20I%27m%20interested%20in%20your%20services" target="_blank">
+<img alt="WhatsApp" src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"/>
+</a>
+<style>
+.whatsapp-float {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  bottom: 20px;
+  right: 20px;
+  background-color: #25d366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+  z-index: 1000;
+}
+.whatsapp-float img {
+  width: 35px;
+  height: 35px;
+}
+.whatsapp-float:hover {
+  background-color: #20b954;
+}
+</style>
+<script>
+// Lightweight lightbox
+(function(){
+  const backdrop = document.createElement('div');
+  backdrop.className = 'lightbox-backdrop';
+  const img = document.createElement('img');
+  img.className = 'lightbox-img';
+  const close = document.createElement('div');
+  close.className = 'lightbox-close';
+  close.textContent = '×';
+  backdrop.appendChild(img);
+  backdrop.appendChild(close);
+  document.body.appendChild(backdrop);
+
+  document.querySelectorAll('[data-lightbox="gallery"]').forEach(link => {
+    link.addEventListener('click', function(e){
+      e.preventDefault();
+      img.src = this.getAttribute('href');
+      backdrop.classList.add('open');
+    });
+  });
+  close.addEventListener('click', ()=> backdrop.classList.remove('open'));
+  backdrop.addEventListener('click', (e)=>{
+    if(e.target === backdrop) backdrop.classList.remove('open');
+  });
+})();
+</script></body>
+</html>
